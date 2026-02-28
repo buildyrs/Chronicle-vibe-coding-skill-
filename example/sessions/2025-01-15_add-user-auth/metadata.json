@@ -1,0 +1,61 @@
+{
+  "id": "2025-01-15_add-user-auth",
+  "date": "2025-01-15",
+  "title": "Add User Authentication",
+  "branch": "feature/auth",
+  "description": "JWT-based authentication with bcrypt password hashing, refresh tokens, and route protection middleware",
+  "areas": {
+    "Backend": [
+      {
+        "tag": "ADDED",
+        "title": "JWT auth middleware (requireAuth, optionalAuth)",
+        "summary": "Express middleware that validates JWT tokens from Authorization header. Protects routes that need login.",
+        "files": ["src/middleware/auth.js"],
+        "source": "untracked"
+      },
+      {
+        "tag": "ADDED",
+        "title": "Auth routes (login, register, refresh)",
+        "summary": "Three new endpoints: POST /auth/login returns JWT, POST /auth/register creates user with bcrypt, POST /auth/refresh issues new token.",
+        "files": ["src/routes/auth.js"],
+        "source": "untracked"
+      },
+      {
+        "tag": "UPDATED",
+        "title": "Protected API routes with requireAuth",
+        "summary": "Added requireAuth middleware to /profile and /settings endpoints. Previously unprotected.",
+        "files": ["src/routes/api.js"],
+        "source": "modified"
+      }
+    ],
+    "Database": [
+      {
+        "tag": "UPDATED",
+        "title": "User model — password + refresh token fields",
+        "summary": "Added password (hashed), refresh_token, and last_login fields to User model. Pre-save hook for bcrypt hashing.",
+        "files": ["src/models/User.js", "prisma/schema.prisma"],
+        "source": "modified"
+      }
+    ],
+    "Config": [
+      {
+        "tag": "UPDATED",
+        "title": "Added jsonwebtoken and bcrypt dependencies",
+        "summary": "New npm dependencies for JWT token handling and password hashing.",
+        "files": ["package.json"],
+        "source": "modified"
+      }
+    ]
+  },
+  "stats": {
+    "filesChanged": 6,
+    "additions": 147,
+    "deletions": 4
+  },
+  "changeSources": {
+    "unpushedCommits": 0,
+    "stagedFiles": 0,
+    "modifiedFiles": 4,
+    "untrackedFiles": 2
+  }
+}

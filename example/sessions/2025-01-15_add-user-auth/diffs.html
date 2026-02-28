@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Diffs — Add User Authentication</title>
+<style>:root{--bg:#0d1117;--bg2:#161b22;--bg3:#1c2333;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--dim:#6e7681;--accent:#58a6ff;--green:#3fb950;--red:#f85149;--cyan:#39d2c0;--purple:#bc8cff}*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}.nav{width:280px;border-right:1px solid var(--border);background:var(--bg2);padding:16px 0;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}.nh{padding:12px 16px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--border);margin-bottom:8px}.nf{display:flex;justify-content:space-between;align-items:center;padding:6px 16px;font-size:12px;color:var(--text);text-decoration:none;transition:background .1s}.nf:hover{background:var(--bg3)}.nn{font-family:'SF Mono','Fira Code',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.ns{font-family:'SF Mono','Fira Code',monospace;color:var(--dim);font-size:11px;margin-left:8px;flex-shrink:0}.main{flex:1;padding:24px 32px;overflow-x:auto}.ph{margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}.ph h1{font-size:20px;font-weight:600;margin-bottom:4px}.ph .pm{font-size:13px;color:var(--muted)}.ds{margin-bottom:24px;border:1px solid var(--border);border-radius:8px;overflow:hidden}.dh{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--bg2);border-bottom:1px solid var(--border);font-size:13px;position:sticky;top:0;z-index:1}.dn{font-family:'SF Mono','Fira Code',monospace;font-weight:600;color:var(--accent);flex:1}.dst{font-family:'SF Mono','Fira Code',monospace;font-size:12px;color:var(--muted)}.dso{font-size:11px;color:var(--dim);background:var(--bg3);padding:2px 8px;border-radius:4px}.dc{padding:12px 16px;font-family:'SF Mono','Fira Code',monospace;font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre;background:var(--bg)}.diff-add{color:var(--green);background:#12261e;display:inline-block;width:100%}.diff-del{color:var(--red);background:#2d1215;display:inline-block;width:100%}.diff-hunk{color:var(--cyan);font-weight:600}.diff-header{color:var(--purple);font-weight:600}.diff-meta{color:var(--muted);font-weight:600}.diff-ctx{color:var(--dim)}.ds:target{outline:2px solid var(--accent);outline-offset:-2px}.ds:target .dh{background:var(--bg3)}</style></head>
+<body>
+<nav class="nav">
+<div class="nh">6 files</div>
+<a class="nf" href="#src-middleware-auth-js"><span class="nn">src/middleware/auth.js</span><span class="ns">+45</span></a>
+<a class="nf" href="#src-routes-auth-js"><span class="nn">src/routes/auth.js</span><span class="ns">+82</span></a>
+<a class="nf" href="#src-routes-api-js"><span class="nn">src/routes/api.js</span><span class="ns">+3/-1</span></a>
+<a class="nf" href="#src-models-User-js"><span class="nn">src/models/User.js</span><span class="ns">+12/-2</span></a>
+<a class="nf" href="#prisma-schema-prisma"><span class="nn">prisma/schema.prisma</span><span class="ns">+5</span></a>
+<a class="nf" href="#package-json"><span class="nn">package.json</span><span class="ns">+3/-1</span></a>
+</nav>
+<main class="main">
+<div class="ph"><h1>Add User Authentication</h1><div class="pm">2025-01-15 · feature/auth</div></div>
+
+<div class="ds" id="src-middleware-auth-js">
+<div class="dh"><span class="dn">src/middleware/auth.js</span><span class="dst">new file</span><span class="dso">untracked</span></div>
+<pre class="dc"><span class="diff-add">+const jwt = require('jsonwebtoken');</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+function requireAuth(req, res, next) {</span>
+<span class="diff-add">+  const token = req.headers.authorization?.split(' ')[1];</span>
+<span class="diff-add">+  if (!token) return res.status(401).json({ error: 'Token required' });</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+  try {</span>
+<span class="diff-add">+    const decoded = jwt.verify(token, process.env.JWT_SECRET);</span>
+<span class="diff-add">+    req.user = decoded;</span>
+<span class="diff-add">+    next();</span>
+<span class="diff-add">+  } catch (err) {</span>
+<span class="diff-add">+    return res.status(401).json({ error: 'Invalid token' });</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+}</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+function optionalAuth(req, res, next) {</span>
+<span class="diff-add">+  const token = req.headers.authorization?.split(' ')[1];</span>
+<span class="diff-add">+  if (token) {</span>
+<span class="diff-add">+    try { req.user = jwt.verify(token, process.env.JWT_SECRET); }</span>
+<span class="diff-add">+    catch {} // silently ignore invalid tokens</span>
+<span class="diff-add">+  }</span>
+<span class="diff-add">+  next();</span>
+<span class="diff-add">+}</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+module.exports = { requireAuth, optionalAuth };</span></pre>
+</div>
+
+<div class="ds" id="src-routes-api-js">
+<div class="dh"><span class="dn">src/routes/api.js</span><span class="dst">+3/-1</span><span class="dso">modified</span></div>
+<pre class="dc"><span class="diff-hunk">@@ -1,6 +1,7 @@</span>
+<span class="diff-ctx"> const express = require('express');</span>
+<span class="diff-ctx"> const router = express.Router();</span>
+<span class="diff-add">+const { requireAuth } = require('../middleware/auth');</span>
+<span class="diff-ctx"> const { getProfile, updateSettings } = require('../controllers/user');</span>
+<span class="diff-ctx"></span>
+<span class="diff-hunk">@@ -15,8 +16,8 @@</span>
+<span class="diff-ctx"> router.get('/products', listProducts);</span>
+<span class="diff-ctx"> router.get('/products/:id', getProduct);</span>
+<span class="diff-ctx"></span>
+<span class="diff-del">-router.get('/profile', getProfile);</span>
+<span class="diff-add">+router.get('/profile', requireAuth, getProfile);</span>
+<span class="diff-del">-router.put('/settings', updateSettings);</span>
+<span class="diff-add">+router.put('/settings', requireAuth, updateSettings);</span></pre>
+</div>
+
+<div class="ds" id="src-models-User-js">
+<div class="dh"><span class="dn">src/models/User.js</span><span class="dst">+12/-2</span><span class="dso">modified</span></div>
+<pre class="dc"><span class="diff-hunk">@@ -8,6 +8,10 @@ const userSchema = new Schema({</span>
+<span class="diff-ctx">   email:    { type: String, required: true, unique: true },</span>
+<span class="diff-ctx">   name:     { type: String, required: true },</span>
+<span class="diff-add">+  password:     { type: String, required: true, select: false },</span>
+<span class="diff-add">+  refreshToken: { type: String },</span>
+<span class="diff-add">+  lastLogin:    { type: Date },</span>
+<span class="diff-ctx">   createdAt: { type: Date, default: Date.now },</span>
+<span class="diff-ctx"> });</span>
+<span class="diff-ctx"></span>
+<span class="diff-add">+userSchema.pre('save', async function(next) {</span>
+<span class="diff-add">+  if (!this.isModified('password')) return next();</span>
+<span class="diff-add">+  this.password = await bcrypt.hash(this.password, 12);</span>
+<span class="diff-add">+  next();</span>
+<span class="diff-add">+});</span>
+<span class="diff-add">+</span>
+<span class="diff-add">+userSchema.methods.comparePassword = async function(candidate) {</span>
+<span class="diff-add">+  return bcrypt.compare(candidate, this.password);</span>
+<span class="diff-add">+};</span></pre>
+</div>
+
+<div class="ds" id="prisma-schema-prisma">
+<div class="dh"><span class="dn">prisma/schema.prisma</span><span class="dst">+5</span><span class="dso">modified</span></div>
+<pre class="dc"><span class="diff-hunk">@@ -10,6 +10,11 @@ model User {</span>
+<span class="diff-ctx">   email     String  @unique</span>
+<span class="diff-ctx">   name      String</span>
+<span class="diff-add">+  password      String</span>
+<span class="diff-add">+  refresh_token String?</span>
+<span class="diff-add">+  last_login    DateTime?</span>
+<span class="diff-ctx">   created_at DateTime @default(now())</span>
+<span class="diff-ctx"> }</span></pre>
+</div>
+
+<div class="ds" id="package-json">
+<div class="dh"><span class="dn">package.json</span><span class="dst">+3/-1</span><span class="dso">modified</span></div>
+<pre class="dc"><span class="diff-hunk">@@ -12,7 +12,9 @@</span>
+<span class="diff-ctx">   "dependencies": {</span>
+<span class="diff-ctx">     "express": "^4.18.2",</span>
+<span class="diff-ctx">     "prisma": "^5.7.0",</span>
+<span class="diff-del">-    "cors": "^2.8.5"</span>
+<span class="diff-add">+    "cors": "^2.8.5",</span>
+<span class="diff-add">+    "jsonwebtoken": "^9.0.0",</span>
+<span class="diff-add">+    "bcrypt": "^5.1.0"</span>
+<span class="diff-ctx">   }</span></pre>
+</div>
+
+<div class="ds" id="src-routes-auth-js">
+<div class="dh"><span class="dn">src/routes/auth.js</span><span class="dst">new file</span><span class="dso">untracked</span></div>
+<pre class="dc"><span class="diff-ctx">New file — auth route handlers (login, register, refresh). Open file directly to view.</span></pre>
+</div>
+
+</main>
+</body></html>

@@ -1,0 +1,47 @@
+{
+  "id": "2025-01-14_fix-pagination-bug",
+  "date": "2025-01-14",
+  "title": "Fix Pagination Off-by-One Bug",
+  "branch": "fix/pagination",
+  "description": "Fixed off-by-one error in API pagination that skipped the first item on every page after page 1",
+  "areas": {
+    "Backend": [
+      {
+        "tag": "FIXED",
+        "title": "Pagination offset calculation off by one",
+        "summary": "The offset formula was (page * limit) instead of ((page - 1) * limit), causing the first item of each page to be skipped after page 1. Affected /api/products and /api/orders endpoints.",
+        "files": ["src/utils/paginate.js"],
+        "source": "modified"
+      }
+    ],
+    "Testing": [
+      {
+        "tag": "ADDED",
+        "title": "Pagination unit tests",
+        "summary": "Added 8 test cases covering edge cases: page 1, last page, empty results, single item, boundary between pages.",
+        "files": ["tests/utils/paginate.test.js"],
+        "source": "untracked"
+      }
+    ],
+    "Frontend": [
+      {
+        "tag": "FIXED",
+        "title": "Page number display starts at 0 instead of 1",
+        "summary": "Pagination component was showing 'Page 0 of 5' instead of 'Page 1 of 5'. Fixed zero-index display bug.",
+        "files": ["src/components/Pagination.jsx"],
+        "source": "modified"
+      }
+    ]
+  },
+  "stats": {
+    "filesChanged": 3,
+    "additions": 52,
+    "deletions": 8
+  },
+  "changeSources": {
+    "unpushedCommits": 0,
+    "stagedFiles": 0,
+    "modifiedFiles": 2,
+    "untrackedFiles": 1
+  }
+}

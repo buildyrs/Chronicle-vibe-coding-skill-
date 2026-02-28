@@ -1,0 +1,355 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520">
+<defs>
+  <clipPath id="screen"><rect x="0" y="0" width="880" height="520" rx="12"/></clipPath>
+</defs>
+<style>
+  /* 4 scenes: install(0-20%) → run(25-45%) → tree(50-70%) → diff(75-95%) — 24s loop */
+  @keyframes s1{0%{opacity:0}2%,18%{opacity:1}22%,100%{opacity:0}}
+  @keyframes s2{0%,22%{opacity:0}25%,45%{opacity:1}48%,100%{opacity:0}}
+  @keyframes s3{0%,48%{opacity:0}51%,70%{opacity:1}73%,100%{opacity:0}}
+  @keyframes s4{0%,73%{opacity:0}76%,95%{opacity:1}98%,100%{opacity:0}}
+
+  /* Scene 1 line reveals */
+  @keyframes a1{0%,3%{opacity:0}4%{opacity:1}}
+  @keyframes a2{0%,6%{opacity:0}7%{opacity:1}}
+  @keyframes a3{0%,9%{opacity:0}10%{opacity:1}}
+  @keyframes a4{0%,12%{opacity:0}13%{opacity:1}}
+  @keyframes a5{0%,15%{opacity:0}16%{opacity:1}}
+
+  /* Scene 2 line reveals */
+  @keyframes b1{0%,26%{opacity:0}27%{opacity:1}}
+  @keyframes b2{0%,29%{opacity:0}30%{opacity:1}}
+  @keyframes b3{0%,32%{opacity:0}33%{opacity:1}}
+  @keyframes b4{0%,35%{opacity:0}36%{opacity:1}}
+  @keyframes b5{0%,37%{opacity:0}38%{opacity:1}}
+  @keyframes b6{0%,39%{opacity:0}40%{opacity:1}}
+  @keyframes b7{0%,41%{opacity:0}42%{opacity:1}}
+  @keyframes b8{0%,43%{opacity:0}44%{opacity:1}}
+
+  @keyframes cursor{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+  .s1{animation:s1 24s infinite}.s2{animation:s2 24s infinite}.s3{animation:s3 24s infinite}.s4{animation:s4 24s infinite}
+  .t{font-family:'SF Mono','Fira Code','Cascadia Code',Consolas,monospace}
+  .ts{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+</style>
+
+<!-- Background -->
+<rect width="880" height="520" rx="12" fill="#0d1117"/>
+
+<!-- Window chrome (always visible) -->
+<rect width="880" height="36" rx="12" fill="#161b22"/>
+<rect y="24" width="880" height="12" fill="#161b22"/>
+<circle cx="20" cy="18" r="6" fill="#f85149" opacity="0.8"/>
+<circle cx="40" cy="18" r="6" fill="#d29922" opacity="0.8"/>
+<circle cx="60" cy="18" r="6" fill="#3fb950" opacity="0.8"/>
+<rect y="36" width="880" height="1" fill="#30363d"/>
+
+
+<!-- ═══════════ SCENE 1: INSTALL ═══════════ -->
+<g class="s1" clip-path="url(#screen)">
+  <!-- Step badge -->
+  <rect x="344" y="10" width="192" height="18" rx="9" fill="#0c2d6b" opacity="0.9"/>
+  <text x="440" y="23" fill="#58a6ff" font-size="11" text-anchor="middle" class="ts" font-weight="600">Step 1 — Install the skill</text>
+
+  <!-- Line 1: prompt -->
+  <text x="24" y="72" fill="#3fb950" font-size="14" class="t" font-weight="700">$</text>
+  <text x="40" y="72" fill="#e6edf3" font-size="14" class="t">mkdir -p .claude/commands</text>
+
+  <!-- Line 2 -->
+  <g style="animation:a1 24s infinite">
+    <text x="24" y="100" fill="#3fb950" font-size="14" class="t" font-weight="700">$</text>
+    <text x="40" y="100" fill="#e6edf3" font-size="14" class="t">cp chronicle/skills/chronicle.md .claude/commands/</text>
+  </g>
+
+  <!-- Checkmark 1 -->
+  <g style="animation:a2 24s infinite">
+    <text x="24" y="132" fill="#3fb950" font-size="14" class="t" font-weight="700">&#10003;</text>
+    <text x="44" y="132" fill="#e6edf3" font-size="13" class="t">Skill copied to .claude/commands/chronicle.md</text>
+  </g>
+
+  <!-- Line 3 -->
+  <g style="animation:a3 24s infinite">
+    <text x="24" y="172" fill="#3fb950" font-size="14" class="t" font-weight="700">$</text>
+    <text x="40" y="172" fill="#e6edf3" font-size="14" class="t">mkdir -p overview/sessions</text>
+  </g>
+
+  <!-- Line 4 -->
+  <g style="animation:a4 24s infinite">
+    <text x="24" y="200" fill="#3fb950" font-size="14" class="t" font-weight="700">$</text>
+    <text x="40" y="200" fill="#e6edf3" font-size="14" class="t">cp chronicle/template/index.html overview/</text>
+  </g>
+
+  <!-- Checkmark 2 -->
+  <g style="animation:a5 24s infinite">
+    <text x="24" y="232" fill="#3fb950" font-size="14" class="t" font-weight="700">&#10003;</text>
+    <text x="44" y="232" fill="#e6edf3" font-size="13" class="t">Viewer template ready at overview/index.html</text>
+  </g>
+
+  <!-- Resulting structure -->
+  <g style="animation:a5 24s infinite">
+    <text x="24" y="280" fill="#8b949e" font-size="13" class="t">Your project now has:</text>
+    <text x="24" y="308" fill="#58a6ff" font-size="13" class="t">your-project/</text>
+    <text x="24" y="330" fill="#6e7681" font-size="13" class="t">  &#9500;&#9472;&#9472;</text>
+    <text x="72" y="330" fill="#58a6ff" font-size="13" class="t">.claude/commands/</text>
+    <text x="24" y="352" fill="#6e7681" font-size="13" class="t">  &#9474;   &#9492;&#9472;&#9472;</text>
+    <text x="104" y="352" fill="#e6edf3" font-size="13" class="t">chronicle.md</text>
+    <text x="268" y="352" fill="#6e7681" font-size="12" class="t">&#8592; the /chronicle skill</text>
+    <text x="24" y="374" fill="#6e7681" font-size="13" class="t">  &#9492;&#9472;&#9472;</text>
+    <text x="72" y="374" fill="#58a6ff" font-size="13" class="t">overview/</text>
+    <text x="24" y="396" fill="#6e7681" font-size="13" class="t">      &#9500;&#9472;&#9472;</text>
+    <text x="104" y="396" fill="#e6edf3" font-size="13" class="t">index.html</text>
+    <text x="268" y="396" fill="#6e7681" font-size="12" class="t">&#8592; interactive tree viewer</text>
+    <text x="24" y="418" fill="#6e7681" font-size="13" class="t">      &#9492;&#9472;&#9472;</text>
+    <text x="104" y="418" fill="#58a6ff" font-size="13" class="t">sessions/</text>
+    <text x="268" y="418" fill="#6e7681" font-size="12" class="t">&#8592; session data goes here</text>
+
+    <text x="24" y="460" fill="#39d2c0" font-size="14" class="t" font-weight="600">Done. Now code something, then run /chronicle</text>
+  </g>
+</g>
+
+
+<!-- ═══════════ SCENE 2: RUN /CHRONICLE ═══════════ -->
+<g class="s2" clip-path="url(#screen)">
+  <!-- Step badge -->
+  <rect x="330" y="10" width="220" height="18" rx="9" fill="#0c2d6b" opacity="0.9"/>
+  <text x="440" y="23" fill="#58a6ff" font-size="11" text-anchor="middle" class="ts" font-weight="600">Step 2 — Run /chronicle in Claude Code</text>
+
+  <!-- Prompt -->
+  <text x="24" y="72" fill="#bc8cff" font-size="14" class="t" font-weight="700">claude&gt;</text>
+  <text x="100" y="72" fill="#e6edf3" font-size="14" class="t">/chronicle</text>
+  <rect x="196" y="59" width="9" height="18" fill="#e6edf3" style="animation:cursor 1s steps(1) infinite">
+    <animate attributeName="opacity" values="1;1;0;0" dur="1s" repeatCount="3"/>
+  </rect>
+
+  <!-- Claude thinking -->
+  <g style="animation:b1 24s infinite">
+    <text x="24" y="108" fill="#8b949e" font-size="13" class="t">Reading git state...</text>
+  </g>
+
+  <g style="animation:b2 24s infinite">
+    <text x="24" y="136" fill="#3fb950" font-size="13" class="t" font-weight="700">&#10003;</text>
+    <text x="44" y="136" fill="#e6edf3" font-size="13" class="t">Scanned 4 sources: staged, unstaged, unpushed, untracked</text>
+  </g>
+
+  <g style="animation:b3 24s infinite">
+    <text x="24" y="164" fill="#3fb950" font-size="13" class="t" font-weight="700">&#10003;</text>
+    <text x="44" y="164" fill="#e6edf3" font-size="13" class="t">Found 6 files changed across 3 areas</text>
+    <text x="44" y="184" fill="#6e7681" font-size="12" class="t">  Backend(2)  Database(2)  Config(1)  Testing(1)</text>
+  </g>
+
+  <g style="animation:b4 24s infinite">
+    <text x="24" y="216" fill="#3fb950" font-size="13" class="t" font-weight="700">&#10003;</text>
+    <text x="44" y="216" fill="#e6edf3" font-size="13" class="t">Created session: 2025-01-15_add-user-auth</text>
+  </g>
+
+  <g style="animation:b5 24s infinite">
+    <text x="44" y="244" fill="#58a6ff" font-size="13" class="t">overview/sessions/2025-01-15_add-user-auth/</text>
+    <text x="44" y="266" fill="#6e7681" font-size="13" class="t">  &#9500;&#9472;&#9472;</text>
+    <text x="92" y="266" fill="#e6edf3" font-size="13" class="t">raw.md</text>
+    <text x="230" y="266" fill="#6e7681" font-size="12" class="t">line-by-line changes + code snippets</text>
+    <text x="44" y="286" fill="#6e7681" font-size="13" class="t">  &#9500;&#9472;&#9472;</text>
+    <text x="92" y="286" fill="#e6edf3" font-size="13" class="t">summary.md</text>
+    <text x="230" y="286" fill="#6e7681" font-size="12" class="t">plain English what + why</text>
+    <text x="44" y="306" fill="#6e7681" font-size="13" class="t">  &#9500;&#9472;&#9472;</text>
+    <text x="92" y="306" fill="#e6edf3" font-size="13" class="t">metadata.json</text>
+    <text x="230" y="306" fill="#6e7681" font-size="12" class="t">structured data for the tree</text>
+    <text x="44" y="326" fill="#6e7681" font-size="13" class="t">  &#9492;&#9472;&#9472;</text>
+    <text x="92" y="326" fill="#e6edf3" font-size="13" class="t">diffs.html</text>
+    <text x="230" y="326" fill="#6e7681" font-size="12" class="t">per-file colored diff viewer</text>
+  </g>
+
+  <g style="animation:b7 24s infinite">
+    <text x="24" y="362" fill="#3fb950" font-size="13" class="t" font-weight="700">&#10003;</text>
+    <text x="44" y="362" fill="#e6edf3" font-size="13" class="t">Injected session data into overview/index.html</text>
+  </g>
+
+  <g style="animation:b8 24s infinite">
+    <text x="24" y="404" fill="#39d2c0" font-size="15" class="t" font-weight="600">&#10148; Open overview/index.html in your browser</text>
+    <text x="24" y="430" fill="#6e7681" font-size="12" class="t">  Works with file:// protocol — no server needed</text>
+  </g>
+</g>
+
+
+<!-- ═══════════ SCENE 3: TREE VIEWER ═══════════ -->
+<g class="s3" clip-path="url(#screen)">
+  <!-- Step badge -->
+  <rect x="330" y="10" width="220" height="18" rx="9" fill="#12261e" opacity="0.9"/>
+  <text x="440" y="23" fill="#3fb950" font-size="11" text-anchor="middle" class="ts" font-weight="600">Step 3 — Browse the interactive tree</text>
+
+  <!-- Header bar -->
+  <rect x="0" y="37" width="880" height="56" fill="#161b22"/>
+  <text x="32" y="64" fill="#e6edf3" font-size="18" class="ts" font-weight="600">Project</text>
+  <text x="96" y="64" fill="#58a6ff" font-size="18" class="ts" font-weight="600">Chronicle</text>
+  <rect x="796" y="49" width="56" height="26" rx="6" fill="#1c2333" stroke="#30363d"/>
+  <text x="824" y="67" fill="#8b949e" font-size="12" text-anchor="middle" class="ts">Light</text>
+  <text x="32" y="84" fill="#8b949e" font-size="12" class="ts"><tspan font-weight="600" fill="#e6edf3">2</tspan> sessions  <tspan font-weight="600" fill="#e6edf3">9</tspan> changes  <tspan font-weight="600" fill="#e6edf3">9</tspan> files touched  Last: <tspan font-weight="600" fill="#e6edf3">Jan 15</tspan></text>
+  <rect y="93" width="880" height="1" fill="#30363d"/>
+
+  <!-- Search bar -->
+  <rect x="32" y="104" width="400" height="32" rx="6" fill="#161b22" stroke="#30363d"/>
+  <text x="46" y="125" fill="#6e7681" font-size="13" class="ts">Search changes, files, areas...</text>
+  <rect y="146" width="880" height="1" fill="#30363d"/>
+
+  <!-- Area: Backend (expanded) -->
+  <g transform="translate(32, 160)">
+    <polygon points="6,6 14,12 6,18" fill="#6e7681" transform="rotate(90, 10, 12)"/>
+    <text x="28" y="16" fill="#3fb950" font-size="14" class="ts" font-weight="700">B</text>
+    <text x="48" y="16" fill="#e6edf3" font-size="15" class="ts" font-weight="600">Backend</text>
+    <rect x="680" y="2" width="30" height="20" rx="10" fill="#1c2333"/>
+    <text x="695" y="16" fill="#6e7681" font-size="12" text-anchor="middle" class="ts">3</text>
+
+    <line x1="38" y1="24" x2="38" y2="114" stroke="#30363d"/>
+
+    <!-- Entry 1 -->
+    <line x1="38" y1="44" x2="56" y2="44" stroke="#30363d"/>
+    <text x="64" y="48" fill="#6e7681" font-size="12" class="t">Jan 15</text>
+    <rect x="120" y="35" width="48" height="18" rx="4" fill="#12261e"/>
+    <text x="144" y="48" fill="#3fb950" font-size="10" font-weight="700" text-anchor="middle" class="t">ADDED</text>
+    <rect x="174" y="35" width="60" height="18" rx="3" fill="#1c2333"/>
+    <text x="204" y="48" fill="#bc8cff" font-size="9" font-weight="600" text-anchor="middle" class="t">untracked</text>
+    <text x="244" y="48" fill="#e6edf3" font-size="13" class="ts">JWT authentication middleware</text>
+
+    <!-- Entry 2 -->
+    <line x1="38" y1="74" x2="56" y2="74" stroke="#30363d"/>
+    <text x="64" y="78" fill="#6e7681" font-size="12" class="t">Jan 15</text>
+    <rect x="120" y="65" width="60" height="18" rx="4" fill="#0c2d6b"/>
+    <text x="150" y="78" fill="#58a6ff" font-size="10" font-weight="700" text-anchor="middle" class="t">UPDATED</text>
+    <rect x="186" y="65" width="58" height="18" rx="3" fill="#1c2333"/>
+    <text x="215" y="78" fill="#d29922" font-size="9" font-weight="600" text-anchor="middle" class="t">modified</text>
+    <text x="254" y="78" fill="#e6edf3" font-size="13" class="ts">Protected profile and settings routes</text>
+
+    <!-- Entry 3 -->
+    <line x1="38" y1="104" x2="56" y2="104" stroke="#30363d"/>
+    <text x="64" y="108" fill="#6e7681" font-size="12" class="t">Jan 14</text>
+    <rect x="120" y="95" width="44" height="18" rx="4" fill="#2a1f00"/>
+    <text x="142" y="108" fill="#d29922" font-size="10" font-weight="700" text-anchor="middle" class="t">FIXED</text>
+    <rect x="170" y="95" width="58" height="18" rx="3" fill="#1c2333"/>
+    <text x="199" y="108" fill="#d29922" font-size="9" font-weight="600" text-anchor="middle" class="t">modified</text>
+    <text x="238" y="108" fill="#e6edf3" font-size="13" class="ts">Pagination offset calculation off by one</text>
+  </g>
+
+  <!-- Area: Database (expanded) -->
+  <g transform="translate(32, 290)">
+    <polygon points="6,6 14,12 6,18" fill="#6e7681" transform="rotate(90, 10, 12)"/>
+    <text x="28" y="16" fill="#d29922" font-size="14" class="ts" font-weight="700">D</text>
+    <text x="48" y="16" fill="#e6edf3" font-size="15" class="ts" font-weight="600">Database</text>
+    <rect x="680" y="2" width="30" height="20" rx="10" fill="#1c2333"/>
+    <text x="695" y="16" fill="#6e7681" font-size="12" text-anchor="middle" class="ts">2</text>
+
+    <line x1="38" y1="24" x2="38" y2="74" stroke="#30363d"/>
+
+    <line x1="38" y1="44" x2="56" y2="44" stroke="#30363d"/>
+    <text x="64" y="48" fill="#6e7681" font-size="12" class="t">Jan 15</text>
+    <rect x="120" y="35" width="60" height="18" rx="4" fill="#0c2d6b"/>
+    <text x="150" y="48" fill="#58a6ff" font-size="10" font-weight="700" text-anchor="middle" class="t">UPDATED</text>
+    <text x="190" y="48" fill="#e6edf3" font-size="13" class="ts">User model with password and auth fields</text>
+
+    <line x1="38" y1="74" x2="56" y2="74" stroke="#30363d"/>
+    <text x="64" y="78" fill="#6e7681" font-size="12" class="t">Jan 15</text>
+    <rect x="120" y="65" width="60" height="18" rx="4" fill="#0c2d6b"/>
+    <text x="150" y="78" fill="#58a6ff" font-size="10" font-weight="700" text-anchor="middle" class="t">UPDATED</text>
+    <text x="190" y="78" fill="#e6edf3" font-size="13" class="ts">Prisma schema — auth fields</text>
+  </g>
+
+  <!-- Collapsed areas -->
+  <g transform="translate(32, 392)">
+    <polygon points="6,6 14,12 6,18" fill="#6e7681"/>
+    <text x="28" y="16" fill="#39d2c0" font-size="14" class="ts" font-weight="700">T</text>
+    <text x="48" y="16" fill="#e6edf3" font-size="15" class="ts" font-weight="600">Testing</text>
+    <rect x="680" y="2" width="30" height="20" rx="10" fill="#1c2333"/>
+    <text x="695" y="16" fill="#6e7681" font-size="12" text-anchor="middle" class="ts">1</text>
+  </g>
+  <g transform="translate(32, 422)">
+    <polygon points="6,6 14,12 6,18" fill="#6e7681"/>
+    <text x="28" y="16" fill="#58a6ff" font-size="14" class="ts" font-weight="700">F</text>
+    <text x="48" y="16" fill="#e6edf3" font-size="15" class="ts" font-weight="600">Frontend</text>
+    <rect x="680" y="2" width="30" height="20" rx="10" fill="#1c2333"/>
+    <text x="695" y="16" fill="#6e7681" font-size="12" text-anchor="middle" class="ts">1</text>
+  </g>
+  <g transform="translate(32, 452)">
+    <polygon points="6,6 14,12 6,18" fill="#6e7681"/>
+    <text x="28" y="16" fill="#8b949e" font-size="14" class="ts" font-weight="700">C</text>
+    <text x="48" y="16" fill="#e6edf3" font-size="15" class="ts" font-weight="600">Config</text>
+    <rect x="680" y="2" width="30" height="20" rx="10" fill="#1c2333"/>
+    <text x="695" y="16" fill="#6e7681" font-size="12" text-anchor="middle" class="ts">1</text>
+  </g>
+
+  <!-- File badge -->
+  <rect x="700" y="112" width="152" height="24" rx="12" fill="#1c2333" opacity="0.9" stroke="#30363d"/>
+  <text x="776" y="129" fill="#8b949e" font-size="11" text-anchor="middle" class="ts" font-weight="500">overview/index.html</text>
+</g>
+
+
+<!-- ═══════════ SCENE 4: DIFF VIEWER ═══════════ -->
+<g class="s4" clip-path="url(#screen)">
+  <!-- Step badge -->
+  <rect x="326" y="10" width="228" height="18" rx="9" fill="#2a1f00" opacity="0.9"/>
+  <text x="440" y="23" fill="#d29922" font-size="11" text-anchor="middle" class="ts" font-weight="600">Step 4 — Click any file to inspect diffs</text>
+
+  <!-- Sidebar -->
+  <rect x="0" y="37" width="220" height="483" fill="#161b22"/>
+  <rect x="220" y="37" width="1" height="483" fill="#30363d"/>
+
+  <text x="16" y="62" fill="#8b949e" font-size="13" class="ts" font-weight="600">3 files</text>
+  <rect x="0" y="72" width="220" height="1" fill="#30363d"/>
+
+  <!-- Active file highlight -->
+  <rect x="0" y="73" width="220" height="28" fill="#1c2333"/>
+  <text x="16" y="92" fill="#e6edf3" font-size="12" class="t">src/utils/paginate.js</text>
+  <text x="196" y="92" fill="#6e7681" font-size="11" text-anchor="end" class="t">+2/-2</text>
+
+  <text x="16" y="120" fill="#e6edf3" font-size="12" class="t">tests/utils/paginate.test.js</text>
+  <text x="196" y="120" fill="#6e7681" font-size="11" text-anchor="end" class="t">+45</text>
+
+  <text x="16" y="148" fill="#e6edf3" font-size="12" class="t">src/components/Pagination..</text>
+  <text x="196" y="148" fill="#6e7681" font-size="11" text-anchor="end" class="t">+3/-3</text>
+
+  <!-- Main: page header -->
+  <text x="244" y="62" fill="#e6edf3" font-size="17" class="ts" font-weight="600">Fix Pagination Off-by-One Bug</text>
+  <text x="244" y="82" fill="#8b949e" font-size="12" class="ts">2025-01-14 &#183; fix/pagination</text>
+
+  <!-- Diff file header -->
+  <rect x="236" y="96" width="632" height="32" rx="8 8 0 0" fill="#161b22" stroke="#30363d"/>
+  <text x="252" y="117" fill="#58a6ff" font-size="13" class="t" font-weight="600">src/utils/paginate.js</text>
+  <text x="480" y="117" fill="#8b949e" font-size="12" class="t">+2/-2</text>
+  <rect x="540" y="105" width="58" height="18" rx="4" fill="#1c2333"/>
+  <text x="569" y="118" fill="#6e7681" font-size="11" text-anchor="middle" class="t">modified</text>
+
+  <!-- Diff content -->
+  <rect x="236" y="128" width="632" height="260" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Hunk -->
+  <text x="252" y="150" fill="#39d2c0" font-size="12" class="t" font-weight="600">@@ -10,8 +10,8 @@ function paginate(query, &#123; page, limit &#125;)</text>
+
+  <!-- Context -->
+  <text x="252" y="174" fill="#6e7681" font-size="12" class="t">   const total = query.count();</text>
+
+  <!-- Del -->
+  <rect x="237" y="186" width="630" height="20" fill="#2d1215"/>
+  <text x="252" y="200" fill="#f85149" font-size="12" class="t">-  const offset = page * limit;</text>
+
+  <!-- Add -->
+  <rect x="237" y="206" width="630" height="20" fill="#12261e"/>
+  <text x="252" y="220" fill="#3fb950" font-size="12" class="t">+  const offset = (page - 1) * limit;</text>
+
+  <!-- Context -->
+  <text x="252" y="244" fill="#6e7681" font-size="12" class="t">   const results = query.skip(offset).take(limit);</text>
+
+  <!-- Del -->
+  <rect x="237" y="256" width="630" height="20" fill="#2d1215"/>
+  <text x="252" y="270" fill="#f85149" font-size="12" class="t">-  const totalPages = Math.floor(total / limit);</text>
+
+  <!-- Add -->
+  <rect x="237" y="276" width="630" height="20" fill="#12261e"/>
+  <text x="252" y="290" fill="#3fb950" font-size="12" class="t">+  const totalPages = Math.ceil(total / limit);</text>
+
+  <!-- Context -->
+  <text x="252" y="314" fill="#6e7681" font-size="12" class="t">   return &#123; results, page, totalPages, total &#125;;</text>
+  <text x="252" y="336" fill="#6e7681" font-size="12" class="t"> &#125;</text>
+
+  <!-- File badge -->
+  <rect x="700" y="400" width="152" height="24" rx="12" fill="#1c2333" opacity="0.9" stroke="#30363d"/>
+  <text x="776" y="417" fill="#8b949e" font-size="11" text-anchor="middle" class="ts" font-weight="500">sessions/.../diffs.html</text>
+</g>
+
+</svg>
